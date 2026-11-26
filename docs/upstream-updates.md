@@ -31,7 +31,7 @@ GitHub から取り込んだ skill と MCP server を、上流の最新版に合
 
 | 対象 | 置き場所 | 方法 | 手元の改変 |
 |---|---|---|---|
-| apple-design、create-readme、hallmark、security-audit | `vendor/<名前>/` | replace | なし |
+| create-readme、hallmark、security-audit | `vendor/<名前>/` | replace | なし |
 | natural-japanese、yomiyasu | `vendor/<名前>/` | replace | description の差し替え（`scripts/sync-shared-skills.mjs` の `VENDORED_SKILLS`） |
 | slide-md | `vendor/slide-md/` と `.claude/skills/slide-*/` | rebase | description の追記、「AgentSettings integration」節、`slide-deck-builder` の参照先 |
 | consulting-pptx | `.claude/skills/consulting-pptx/` | rebase | `UPSTREAM.md` の「Local changes」の全項目 |

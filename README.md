@@ -29,7 +29,6 @@ macOS / Linux では `bash ./sync.sh` と `bash ./sync.sh --check` を使いま�
 - `.mcp/` - Codex / Claude Code 用の MCP server 定義テンプレート
 - `vendor/slide-md/` - SLIDE.md のサンプルデザイン10種、127種類のパターン、プロジェクト初期化スクリプト
 - `vendor/hallmark/` - 外部由来の `hallmark` skill 本体（Claude Code と Codex の両方へ配布）
-- `vendor/apple-design/` - 外部由来の `apple-design` skill 本体（Claude Code と Codex の両方へ配布）
 - `vendor/create-readme/` - 外部由来の `create-readme` skill 本体（Claude Code と Codex の両方へ配布）
 - `vendor/yomiyasu/` - 外部由来の `yomiyasu` skill 本体（Claude Code と Codex の両方へ配布）
 - `vendor/natural-japanese/` - 外部由来の `natural-japanese` skill 本体
@@ -104,7 +103,6 @@ macOS / Linux では `bash ./sync.sh` と `bash ./sync.sh --check` を使いま�
 
 ### 外部由来の skill
 - `hallmark` - AI 生成っぽさを排したWeb UIデザイン skill（2.0）。新規ページ作成と、名前を出して頼んだときの既存ページの `redesign` / `audit` に使う。
-- `apple-design` - モーションとインタラクションの質感を扱う skill。ジェスチャ、spring、drag / sheet、慣性、中断可能なトランジション、半透明マテリアルなど。
 - `create-readme` - プロジェクトの README.md を作成する skill。構成、トーン、GFM と GitHub admonition の使い方を指示します。
 - `security-audit` - セキュリティの質問への助言、特定箇所の脆弱性調査、明示された監査を担当する skill。監査では偵察、網羅的な探索、検証、報告書作成までを複数の agent で進めます。
 - `natural-japanese` - 日本語の文章を新しく書くときに使う skill。議事録やレポートの型、文体憲法、sudachipy による lint、AI臭さの採点を持ちます。lint の実行には `uv` が必要です。
@@ -113,7 +111,6 @@ macOS / Linux では `bash ./sync.sh` と `bash ./sync.sh --check` を使いま�
 - 配布対象は `scripts/sync-shared-skills.mjs` の `VENDORED_SKILLS` が正で、テストもこの配列を参照します。skill を増やす場合はここへ 1 行追加してください。
 - 取り込み元と License:
   - `hallmark` - [Nutlope/hallmark](https://github.com/Nutlope/hallmark)、MIT License
-  - `apple-design` - [emilkowalski/skills](https://github.com/emilkowalski/skills)、MIT License
   - `create-readme` - [github/awesome-copilot](https://github.com/github/awesome-copilot)、MIT License
   - `yomiyasu` - [nanaism/yomiyasu](https://github.com/nanaism/yomiyasu)、MIT License
   - `natural-japanese` - [coji/natural-japanese](https://github.com/coji/natural-japanese)、MIT License（上流の `skills/natural-japanese/` と `LICENSE` を取り込み）
@@ -126,13 +123,11 @@ macOS / Linux では `bash ./sync.sh` と `bash ./sync.sh --check` を使いま�
 
 - 新規UIやリデザインで方法の指定がない場合は、`hallmark` と `frontend-design` を提示してユーザーの選択を待ちます。ボタンのズレ修正のような機械的な作業では発動しません。
 - 確認は1タスクにつき1回だけで、選んだ skill はそのタスク中は維持します。
-- 併用可能です。構造面の選択に `apple-design` をモーション層として重ねられます。
 
 | Skill | 用途 | 対象外 |
 | --- | --- | --- |
 | `hallmark` | 規範的なページ / コンポーネント構築。50種のテーマ、macrostructure、anti-slop ゲートと lint スクリプト、`redesign` / `audit` | モーション物理、チャート、スライド |
 | `frontend-design` | 要件が緩く、ルールより美的判断が効く場面。パレット、書体の組み合わせ、意図的な冒険を1つ | 規範的なゲート、モーション物理 |
-| `apple-design` | モーションとインタラクションの質感。上記どちらとも併用可 | レイアウト構造、パレット、コンテンツ |
 | slide 系4種 | 見た目を参照元に寄せるスライド。シナリオの壁打ち、デザイン抽出、127レイアウトパターン、SLIDE.md。成果物は設計書 | Webページ、内容の規約、PPTX 出力 |
 | `consulting-pptx` | 内容が精査に耐えるべきスライド。実務レビュー由来の規約、機械チェック、フレッシュアイ・レビュー、編集可能PPTX | Webページ、ブランド模倣、日本語以外のデッキ |
 | `dataviz` (Claude) / `product-design` (Codex) | 前者はチャートとダッシュボード、後者はプロトタイプとUXリサーチ | ページレイアウト / 通常の実装 |

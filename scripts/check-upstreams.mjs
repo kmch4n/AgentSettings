@@ -35,7 +35,6 @@ import { fileURLToPath } from "node:url";
 
 /** @type {Upstream[]} */
 export const UPSTREAMS = [
-    vendored("apple-design", "https://github.com/emilkowalski/skills"),
     vendored("create-readme", "https://github.com/github/awesome-copilot"),
     vendored("hallmark", "https://github.com/Nutlope/hallmark"),
     vendored("natural-japanese", "https://github.com/coji/natural-japanese"),

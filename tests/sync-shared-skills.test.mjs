@@ -13,6 +13,7 @@ import path from "node:path";
 
 import {
     RETIRED_MANAGED_FILES,
+    RETIRED_SHARED_SKILLS,
     SKILL_RUNTIME_ROOTS,
     syncSharedSkills,
     VENDORED_SKILLS,
@@ -167,6 +168,18 @@ async function withFixture(testFn) {
             await mkdir(path.dirname(targetPath), { recursive: true });
             await writeFile(targetPath, "retired\n", "utf8");
         }
+        for (const runtimeRoot of SKILL_RUNTIME_ROOTS) {
+            for (const skillName of RETIRED_SHARED_SKILLS) {
+                const skillPath = path.join(
+                    homeDir,
+                    ...runtimeRoot.split("/"),
+                    "skills",
+                    skillName,
+                );
+                await mkdir(skillPath, { recursive: true });
+                await writeFile(path.join(skillPath, "SKILL.md"), "old\n", "utf8");
+            }
+        }
 
         await testFn({ homeDir, repoDir, root });
     } finally {
@@ -209,6 +222,16 @@ await withFixture(async ({ homeDir, repoDir }) => {
             "check mode must not delete retired files",
         );
     }
+    for (const runtimeRoot of SKILL_RUNTIME_ROOTS) {
+        for (const skillName of RETIRED_SHARED_SKILLS) {
+            assert.ok(
+                checkResult.items.includes(
+                    `retired:${runtimeRoot}/skills/${skillName}`,
+                ),
+                `check mode must report the retired skill ${runtimeRoot}/skills/${skillName}`,
+            );
+        }
+    }
 
     const applyResult = await syncSharedSkills({
         apply: true,
@@ -222,6 +245,17 @@ await withFixture(async ({ homeDir, repoDir }) => {
             false,
             `retired file ${retiredPath} must be removed from the home directory`,
         );
+    }
+    for (const runtimeRoot of SKILL_RUNTIME_ROOTS) {
+        for (const skillName of RETIRED_SHARED_SKILLS) {
+            assert.equal(
+                await exists(
+                    path.join(homeDir, ...runtimeRoot.split("/"), "skills", skillName),
+                ),
+                false,
+                `retired skill ${runtimeRoot}/skills/${skillName} must be removed`,
+            );
+        }
     }
 
     assert.equal(applyResult.drift, true);

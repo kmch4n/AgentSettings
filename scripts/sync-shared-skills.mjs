@@ -22,7 +22,6 @@ import { pathToFileURL } from "node:url";
  * overlapping upstream triggers are given disjoint responsibilities.
  */
 export const VENDORED_SKILLS = [
-    { name: "apple-design", vendorDir: "apple-design" },
     { name: "create-readme", vendorDir: "create-readme" },
     { name: "hallmark", vendorDir: "hallmark" },
     {
@@ -60,6 +59,13 @@ export const RETIRED_MANAGED_FILES = [
     ".gemini/GEMINI.md",
     ".gemini/commit_message.md",
 ];
+
+/**
+ * Shared skills this repository used to install and has since dropped. Each is
+ * removed from every runtime in `SKILL_RUNTIME_ROOTS`, for the same reason as
+ * `RETIRED_MANAGED_FILES`.
+ */
+export const RETIRED_SHARED_SKILLS = ["apple-design"];
 
 /**
  * Home-relative directories whose `skills/` folder receives every shared
@@ -472,6 +478,25 @@ export async function syncSharedSkills(options) {
         if (options.apply) {
             await assertRemovableDirectory(destinationPath);
             await rm(destinationPath, { recursive: true });
+        }
+    }
+
+    for (const runtimeRoot of SKILL_RUNTIME_ROOTS) {
+        const skillsRoot = path.join(options.homeDir, runtimeRoot, "skills");
+
+        for (const skillName of RETIRED_SHARED_SKILLS) {
+            const destinationPath = directChildPath(skillsRoot, skillName);
+
+            if (!(await pathState(destinationPath))) {
+                continue;
+            }
+
+            items.push(`retired:${runtimeRoot}/skills/${skillName}`);
+
+            if (options.apply) {
+                await assertRemovableDirectory(destinationPath);
+                await rm(destinationPath, { recursive: true });
+            }
         }
     }
 
