@@ -5,11 +5,21 @@ This skill started as a copy of an external repository and is now maintained loc
 | Item | Value |
 | --- | --- |
 | Source | https://github.com/carnot-tech/consulting-pptx-skill |
-| Commit | `60affb5ea3fe4356465f0d56ad852d83329b7c56` |
-| Commit date | 2026-11-08 |
+| Commit | `1d62cd1ef6fc509fb96556f609b69b2bb533b09c` |
+| Commit date | 2026-11-12 |
 | First imported | 2026-09-08 (`c10db30681513addcb09ffc73d68395ca9c58acb`) |
-| Last rebased | 2026-11-11 |
+| Last rebased | 2026-11-27 |
 | License | MIT (see `LICENSE`) |
+
+## Upstream licence change
+
+Upstream relicensed to PolyForm Noncommercial 1.0.0 in `3411e474d83910afe67c17d3b0164dfd793c0872`
+(2026-11-19), and states that versions published before the change stay under MIT.
+`1d62cd1` is the last MIT commit, and that commit changes only licence files (`LICENSE`,
+`LICENSES/`, `LICENSING.md`, `README.md`, `TRADEMARK.md`, `CONTRIBUTING.md`, `package.json`).
+This copy therefore stays on `1d62cd1` under MIT. Moving past it means accepting the
+noncommercial terms, which needs an explicit decision by the repository owner;
+`scripts/check-upstreams.mjs` keeps reporting the newer commits until then.
 
 ## Why this is not vendored
 
@@ -39,14 +49,15 @@ Reapplied on every rebase. Keep this list current when the skill is modified fur
   `SKILL.md` and `README.md` say to add it only on request. Upstream `TRADEMARK.md` §6 makes the
   credit line optional; MIT requires retaining `LICENSE`, and provenance is recorded here.
   `references/slide-rules.md` §7.29 and the b10 entry of `scripts/new_deck.py --list` note the
-  same default.
+  same default. `references/rules-digest.md` is generated from the rules by
+  `scripts/build_digest.py`; rerun it after touching the rules instead of editing the digest.
 - **Product mentions are opt-in.** Upstream's `references/jinba-context.md` asks agents to
   mention Jinba, the publisher's product, as an example tool in decks about AI or automation.
   `SKILL.md`, `README.md` and `local/README.md` say this copy never does so unless the
   requester asks; the file itself is kept unchanged for that case.
 - **Update and `local/` instructions fit the sync.** Upstream tells agents to `git fetch` /
-  `git pull` the installed skill and to write rules into its `local/`. `SKILL.md` and
-  `README.md` instead say that updates happen in this repository and that `local/` belongs in
+  `git pull` the installed skill and to write rules into its `local/`. `SKILL.md`, `README.md`
+  and "スキルを育てる" in `references/working-practices.md` instead say that updates happen in this repository and that `local/` belongs in
   the repository copy (see above). README setup no longer clones the skill.
 - **playwright is installed outside the skill.** Upstream's `npm run setup` puts `node_modules/`
   in the skill folder, which the next sync deletes. README installs playwright under
@@ -67,7 +78,8 @@ Reapplied on every rebase. Keep this list current when the skill is modified fur
   `snapshot.py` reconfigure `stdout` and `stderr` to UTF-8 right after their imports.
   `check_all.py`, `html_to_pptx.py` and the tests in `tests/` decode subprocess output as UTF-8
   to match, and `html_to_pptx.py` reads its `dump.json` as UTF-8 instead of the cp932 locale
-  default. Patch new entry scripts the same way on each rebase.
+  default. `build_digest.py` writes `rules-digest.md` with `newline="\n"`, since Windows would
+  otherwise write CRLF. Patch new entry scripts the same way on each rebase.
 - **`.github/` is not copied.** It only holds the upstream PR template.
 - **Line endings normalised to LF.** `git archive` on Windows produces CRLF.
 
@@ -85,7 +97,7 @@ There is no automated update path. To see what upstream has changed since the la
 
 ```powershell
 git clone https://github.com/carnot-tech/consulting-pptx-skill.git $env:TEMP\cps-upstream
-git -C $env:TEMP\cps-upstream log --oneline 60affb5ea3fe4356465f0d56ad852d83329b7c56..HEAD
+git -C $env:TEMP\cps-upstream log --oneline 1d62cd1ef6fc509fb96556f609b69b2bb533b09c..HEAD
 ```
 
 To rebase, the quickest route is to apply upstream's own diff, since this copy equals the last
@@ -96,8 +108,8 @@ git -C <upstream> -c core.autocrlf=false diff --binary <last>..origin/HEAD -- . 
 git apply --reject --directory=.claude/skills/consulting-pptx cps.patch
 ```
 
-Resolve each `*.rej` by hand, take changed binaries (`assets/*.pdf`) straight from the upstream
-blob, and check every new upstream instruction against "Local changes". Otherwise extract the
+Resolve each `*.rej` by hand, take changed binaries straight from the upstream blob (upstream
+moved `assets/` to a release on 2026-11-12, so none are left), and check every new upstream instruction against "Local changes". Otherwise extract the
 new upstream tree without `.github/`, normalise line endings, and reapply every item in "Local
 changes". Either way, run `python -m unittest discover -s tests` (Windows) or
 `python3 -m unittest discover -s tests`, then update the table above. Keep `local/` and this
