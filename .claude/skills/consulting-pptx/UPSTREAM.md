@@ -5,21 +5,21 @@ This skill started as a copy of an external repository and is now maintained loc
 | Item | Value |
 | --- | --- |
 | Source | https://github.com/carnot-tech/consulting-pptx-skill |
-| Commit | `1d62cd1ef6fc509fb96556f609b69b2bb533b09c` |
-| Commit date | 2026-11-12 |
+| Commit | `3411e474d83910afe67c17d3b0164dfd793c0872` |
+| Commit date | 2026-11-19 |
 | First imported | 2026-09-08 (`c10db30681513addcb09ffc73d68395ca9c58acb`) |
 | Last rebased | 2026-11-27 |
-| License | MIT (see `LICENSE`) |
+| License | PolyForm Noncommercial 1.0.0 (see `LICENSE` and `LICENSING.md`) |
 
 ## Upstream licence change
 
-Upstream relicensed to PolyForm Noncommercial 1.0.0 in `3411e474d83910afe67c17d3b0164dfd793c0872`
-(2026-11-19), and states that versions published before the change stay under MIT.
-`1d62cd1` is the last MIT commit, and that commit changes only licence files (`LICENSE`,
-`LICENSES/`, `LICENSING.md`, `README.md`, `TRADEMARK.md`, `CONTRIBUTING.md`, `package.json`).
-This copy therefore stays on `1d62cd1` under MIT. Moving past it means accepting the
-noncommercial terms, which needs an explicit decision by the repository owner;
-`scripts/check-upstreams.mjs` keeps reporting the newer commits until then.
+Upstream relicensed from MIT to PolyForm Noncommercial 1.0.0 in `3411e47` (2026-11-19).
+Versions up to `1d62cd1ef6fc509fb96556f609b69b2bb533b09c` stay under MIT. The repository
+owner uses this skill only for personal, noncommercial work and accepted the new terms on
+2026-11-27. Commercial use, including work slides for an employer or client, needs a
+commercial licence from Carnot AI (`LICENSING.md`). The terms require that every copy keeps
+`LICENSE` and its `Required Notice:` lines, so never drop or edit them; `LICENSES/MIT.txt`
+covers the earlier MIT contributions.
 
 ## Why this is not vendored
 

@@ -66,7 +66,7 @@ GitHub から取り込んだ skill と MCP server を、上流の最新版に合
 - 生成物に、スキルの出典や提供元の製品を、頼まれていないのに入れない
 - インストール先の skill のフォルダに書き込ませない（同期のたびに丸ごと置き換わる）。`git pull` もインストール先ではしない
 - Windows・macOS・Ubuntu のどれでも動く書き方にする（Python の起動名、Chrome のパス、cp932 のコンソール）
-- 上流がライセンスを変えたら、変える前の最後の commit まで取り込んで止め、先へ進めるかをユーザーに確かめる。この公開リポジトリで再配布する条件が変わるため。consulting-pptx は PolyForm Noncommercial に変わったので、MIT の最後の版 `1d62cd1` で止めている（`UPSTREAM.md` の「Upstream licence change」）。`check-upstreams.mjs` はその先の commit を `update` と出し続ける
+- 上流がライセンスを変えたら、変える前の最後の commit まで取り込んで止め、先へ進めるかをユーザーに確かめる。この公開リポジトリで再配布する条件が変わるため。一度認めたライセンスなら、次からは確かめずに更新してよい。consulting-pptx は 2026年11月に PolyForm Noncommercial 1.0.0 へ変わり、個人の非商用の利用として認めてもらった（`UPSTREAM.md` の「Upstream licence change」）。`LICENSE` の `Required Notice:` 行は消さない
 
 ## pin の手順
 

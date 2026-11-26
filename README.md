@@ -88,7 +88,7 @@ macOS / Linux では `bash ./sync.sh` と `bash ./sync.sh --check` を使いま�
 
 ## Claude の skills
 - `ask-why` - 設計意図や判断理由の調査
-- `consulting-pptx` - 実務レビュー由来のスライド設計規約、機械チェック、別エージェントレビューで内容の質を担保するスライド作成 skill。HTML / PDF / 編集可能PPTX まで出力する。carnot-tech/consulting-pptx-skill のローカル改変版で、出自と変更点は `.claude/skills/consulting-pptx/UPSTREAM.md` に記録
+- `consulting-pptx` - 実務レビュー由来のスライド設計規約、機械チェック、別エージェントレビューで内容の質を担保するスライド作成 skill。HTML / PDF / 編集可能PPTX まで出力する。carnot-tech/consulting-pptx-skill のローカル改変版で、出自と変更点は `.claude/skills/consulting-pptx/UPSTREAM.md` に記録。PolyForm Noncommercial License 1.0.0 のため、個人の非商用の利用に限る（業務で使うには商用ライセンスが要る）
 - `debug-assist` - エラー原因の切り分けと解決手順の提示
 - `gitmoji` - コミットメッセージ用の gitmoji カタログ（75種）と書式規約。コミットメッセージを書く前に必ず参照する。
 - `new-project` - 新規リポジトリの読み解き
